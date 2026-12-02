@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tipsy Box Support</title>
+  <meta name="description" content="Help and feedback for Tipsy Box, a one-thumb tipping-box block-merge puzzle for iPhone. Answers to common questions and a form to send us your feedback.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1219;
+      --card: rgba(20, 27, 38, 0.86);
+      --card-border: rgba(148, 178, 214, 0.16);
+      --text: #e6edf7;
+      --muted: #b4c1d6;
+      --accent: #66d6f5;
+      --accent-ink: #081019;
+      --accent-2: #ffb840;
+      --field: rgba(10, 16, 26, 0.7);
+      --shadow: 0 24px 80px rgba(2, 6, 23, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(102, 214, 245, 0.16), transparent 32%),
+        radial-gradient(circle at top right, rgba(255, 184, 64, 0.08), transparent 30%),
+        linear-gradient(180deg, #0e1219 0%, #1a212c 100%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .wrap {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      margin-bottom: 20px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(102, 214, 245, 0.14), rgba(255, 184, 64, 0.08));
+      border-radius: 24px;
+      border: 1px solid rgba(102, 214, 245, 0.18);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(102, 214, 245, 0.14);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--text);
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+
+    h1 { margin-top: 16px; font-size: clamp(32px, 5vw, 48px); }
+    h2 { margin-top: 28px; font-size: 22px; }
+    h3 { margin-top: 22px; font-size: 18px; }
+
+    p, li { color: var(--muted); font-size: 16px; }
+    ul { padding-left: 22px; margin: 12px 0; }
+    li + li { margin-top: 4px; }
+    p.hero-lead { color: var(--text); }
+
+    .meta { margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(148, 178, 214, 0.12);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95em;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: var(--accent); overflow-wrap: anywhere; }
+
+    a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+
+    form { margin-top: 6px; }
+    .field { margin-top: 16px; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    select, textarea, input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--field);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+    }
+
+    select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+        linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+      background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+      background-size: 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    textarea { min-height: 150px; resize: vertical; }
+    textarea::placeholder, input::placeholder { color: rgba(180, 193, 214, 0.6); }
+
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary { background: var(--accent); color: var(--accent-ink); }
+    .primary:active { transform: scale(0.98); }
+
+    .ghost {
+      background: rgba(148, 178, 214, 0.12);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .status strong { color: var(--text); }
+    .hint { margin-top: 10px; font-size: 14px; }
+
+    details {
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 10px;
+      background: rgba(10, 16, 26, 0.35);
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "+";
+      display: inline-block;
+      width: 22px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details[open] summary::before { content: "–"; }
+    details p { margin-bottom: 0; }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 20px, 920px); padding: 20px 0 40px; }
+      .card, .hero { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card">
+      <header class="hero">
+        <span class="eyebrow">Support</span>
+        <h1>Tipsy Box</h1>
+        <p class="hero-lead">Stuck on something, found a bug, or have an idea? You're in the right place.</p>
+        <p class="meta">Send feedback with the form below, or email us directly at <code>zhwk022@126.com</code>. We usually reply within a few days.</p>
+      </header>
+
+      <h2 id="feedback">Send feedback</h2>
+      <p>Tell us what's on your mind. Tapping <strong>Send</strong> opens your Mail app with everything filled in — nothing is sent until you tap send there.</p>
+
+      <form id="feedback-form" novalidate>
+        <div class="field">
+          <label for="topic">What is this about?</label>
+          <select id="topic" name="topic">
+            <option value="Suggestion">Suggestion</option>
+            <option value="Bug report">Bug report</option>
+            <option value="Question">Question</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" required placeholder="For bug reports, it helps to know what happened right before the issue."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="contact">Email (optional — only if you'd like a reply)</label>
+          <input id="contact" name="contact" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label for="device">Device and iOS version (optional)</label>
+          <input id="device" name="device" type="text" placeholder="iPhone 15, iOS 18.1">
+        </div>
+
+        <div class="field row">
+          <button class="primary" type="submit">Send</button>
+          <button class="ghost" type="button" id="copy-email">Copy email address</button>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="hint">Please don't include passwords or other personal information. How we handle data is covered in our <a href="https://zhwk022.github.io/tipsybox-privacy/">privacy policy</a>.</p>
+      </form>
+
+      <h2 id="faq">Quick answers</h2>
+
+      <details>
+        <summary>How do I play?</summary>
+        <p>Drag anywhere on the screen to aim and release to drop a numbered block. When two equal blocks touch, they merge into the next block up (all the way to 256, where two 256 blocks clear for double points). Every few drops, the whole box turns 90° clockwise: the right wall becomes the floor and everything falls again. Keep blocks below the dashed overflow line — a block resting above it for too long ends the game.</p>
+      </details>
+
+      <details>
+        <summary>What is the dashed strip on the left side of the box?</summary>
+        <p>When the box turns clockwise, blocks sitting in that left strip are lifted to the top of the new pile. Keeping that strip clear before a tip makes it much less likely that a block will end up above the overflow line.</p>
+      </details>
+
+      <details>
+        <summary>How do chains and scoring work?</summary>
+        <p>Merges that happen within a short moment of each other build a chain multiplier up to ×8, multiplying the points from each merge in the chain. Larger blocks are worth more points, and tipping the box often sets off big chain reactions.</p>
+      </details>
+
+      <details>
+        <summary>When does the Daily Challenge reset?</summary>
+        <p>At midnight UTC, for everyone worldwide at the same moment — 7 PM in New York and 4 PM in Los Angeles during winter time (8 PM and 5 PM in summer). Everyone gets the same drop sequence and starting blocks for that day, and the tipping pace builds through the week. The home screen always shows a countdown to the next box.</p>
+      </details>
+
+      <details>
+        <summary>Why did my streak go back to zero?</summary>
+        <p>Your streak counts consecutive UTC days on which you finish a Daily Challenge game. Miss a day and the streak resets; finishing today's box starts a new streak at 1. Replaying today's Daily Challenge doesn't change the streak count — it can only improve today's best score.</p>
+      </details>
+
+      <details>
+        <summary>I don't see leaderboards or achievements</summary>
+        <p>Leaderboards and achievements use Apple's Game Center. Tap <strong>Leaderboards</strong> on the home screen and sign in if prompted, or enable Game Center in your iPhone's Settings. The Daily Challenge leaderboard resets every day at midnight UTC, while Best Score tracks your highest score in any mode. Everything else in Tipsy Box works offline without Game Center.</p>
+      </details>
+
+      <details>
+        <summary>Does Tipsy Box have ads or in-app purchases?</summary>
+        <p>No. The current version of Tipsy Box has no ads, no tracking, no in-app purchases, and no account sign-up. It works completely offline.</p>
+      </details>
+
+      <details>
+        <summary>How do I change sound, music, theme, or motion settings?</summary>
+        <p>During a game, the two buttons in the top-left corner toggle sound effects and music independently, and the pause menu also includes haptics. On the home screen, tap the sun/moon button to switch between dark and light themes, or open <strong>Settings</strong>. Screen shake and flying pieces automatically follow your iPhone's <strong>Reduce Motion</strong> accessibility setting.</p>
+      </details>
+
+      <details>
+        <summary>Where is my progress saved? Can I move it to a new phone?</summary>
+        <p>Your local progress, stats, and settings are stored on your iPhone only — there is no account or cloud server of our own. Deleting the app erases local progress. Leaderboard scores and unlocked achievements are stored by Apple under your Game Center account.</p>
+      </details>
+
+      <h2>Other ways to reach us</h2>
+      <ul>
+        <li>Email: <a href="mailto:zhwk022@126.com?subject=Tipsy%20Box%20feedback">zhwk022@126.com</a></li>
+        <li>Prefer GitHub? <a href="https://github.com/zhwk022/tipsybox-support/issues/new?template=feedback.yml">Open a feedback issue</a> (needs a GitHub account).</li>
+        <li>Privacy policy: <a href="https://zhwk022.github.io/tipsybox-privacy/">zhwk022.github.io/tipsybox-privacy</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var EMAIL = "zhwk022@126.com";
+      var form = document.getElementById("feedback-form");
+      var status = document.getElementById("status");
+
+      function topicLabel() {
+        var el = document.getElementById("topic");
+        return el.options[el.selectedIndex].value;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var message = document.getElementById("message").value.trim();
+        if (!message) {
+          document.getElementById("message").focus();
+          status.innerHTML = "<strong>Write a message first</strong> — then tap Send again.";
+          return;
+        }
+        var topic = topicLabel();
+        var contact = document.getElementById("contact").value.trim();
+        var device = document.getElementById("device").value.trim();
+
+        var lines = [message, "", "—", "Topic: " + topic];
+        if (device) lines.push("Device: " + device);
+        if (contact) lines.push("Reply to: " + contact);
+        lines.push("Sent from the Tipsy Box support page");
+
+        var subject = "Tipsy Box feedback — " + topic;
+        var href = "mailto:" + EMAIL +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(lines.join("\n"));
+
+        status.innerHTML = "Your Mail app should open with your message ready. If it didn't, email <strong>" + EMAIL + "</strong> — your message is still in the form.";
+        window.location.href = href;
+      });
+
+      document.getElementById("copy-email").addEventListener("click", function () {
+        var copied = function () {
+          status.innerHTML = "Copied <strong>" + EMAIL + "</strong> to the clipboard.";
+        };
+        var legacyCopy = function () {
+          var helper = document.createElement("textarea");
+          helper.value = EMAIL;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.opacity = "0";
+          document.body.appendChild(helper);
+          helper.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(helper);
+          status.innerHTML = ok
+            ? "Copied <strong>" + EMAIL + "</strong> to the clipboard."
+            : "Your browser couldn't copy automatically — the address is <strong>" + EMAIL + "</strong>.";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(copied, legacyCopy);
+        } else {
+          legacyCopy();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
